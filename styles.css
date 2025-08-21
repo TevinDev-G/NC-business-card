@@ -1,0 +1,105 @@
+body {
+  margin: 0;
+  padding: 1rem; /* adds breathing room on all devicesf2f0ef */
+  background-color: #f2f0ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+/* ------------------------------
+   Flip card container
+--------------------------------*/
+.flip-card {
+  width: 100%;               /* take full width of container */
+  max-width: 420px;          /* card never grows too big */
+  aspect-ratio: 9/16;        /* keeps perfect shape f7f4ef*/
+  border-radius: 30px;
+  overflow: hidden;
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 0 15px 1px #36454F;
+  background-color: #f7f5f1;
+}
+
+/* ------------------------------
+   Flip card inner
+--------------------------------*/
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 2s cubic-bezier(0.5, 0, 0.175, 1);
+  border-radius: inherit;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateX(180deg);
+}
+
+/* ------------------------------
+   Front & Back Faces
+--------------------------------*/
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: inherit;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down; /* fills nicely on all devices */
+}
+
+.flip-card-back {
+  transform: rotateX(180deg);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  background: url('/images/back-image.png') no-repeat center;
+  background-size: cover;
+}
+
+/* ------------------------------
+   Social icons
+--------------------------------*/
+.socials {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2rem); /* responsive spacing */
+  margin-bottom: 2rem;
+  z-index: 10;
+  pointer-events: auto; /* ensures icons are clickable */
+}
+
+.socials img {
+  width: clamp(28px, 6vw, 48px); /* resizes smoothly */
+  height: auto;
+  object-fit: contain;
+  filter: invert(96%) drop-shadow(-2px 2px 1px #000000);
+  cursor: pointer;
+}
+
+/* ------------------------------
+   Extra small screens
+--------------------------------*/
+@media (max-width: 350px) {
+  .flip-card {
+    max-width: 95vw; /* prevent overflow on tiny screens */
+  }
+}
